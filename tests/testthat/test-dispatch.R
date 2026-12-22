@@ -34,3 +34,12 @@ test_that("has nice output", {
     s3_dispatch(Sys.Date() * 1)
   })
 })
+
+test_that("dispatches quoted parens without inheriting from call", {
+  foo <- function(x) UseMethod("foo")
+  foo.call <- function(x) "call"
+
+  out <- s3_dispatch(foo(quote((.))))
+  expect_equal(out$method, c("foo.(", "foo.default"))
+  expect_equal(out$exists, c(FALSE, FALSE))
+})

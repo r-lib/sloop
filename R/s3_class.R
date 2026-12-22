@@ -25,7 +25,6 @@ s3_class <- function(x) {
   } else {
     c(
       dim_class(x),
-      lang_class(x),
       base_class(x),
       if (is.integer(x) || is.double(x)) "numeric"
     )
@@ -44,19 +43,11 @@ dim_class <- function(x) {
   }
 }
 
-lang_class <- function(x) {
-  if (typeof(x) == "language") {
-    setdiff(class(x), "call")
-  } else {
-    character()
-  }
-}
-
 # Basically mode, but don't mess with numeric and integer
 base_class <- function(x) {
   type <- typeof(x)
   switch(type,
-    language = "call",
+    language = class(x),
     closure = ,
     builtin = ,
     special = "function",
